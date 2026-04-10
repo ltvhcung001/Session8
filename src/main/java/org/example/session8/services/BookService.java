@@ -2,7 +2,9 @@ package org.example.session8.services;
 
 import lombok.RequiredArgsConstructor;
 import org.example.session8.dto.request.BookCreateDTO;
+import org.example.session8.dto.request.BookUpdateStockDTO;
 import org.example.session8.entities.Book;
+import org.example.session8.exception.ResourceNotFoundException;
 import org.example.session8.repositories.BookRepository;
 import org.springframework.stereotype.Service;
 
@@ -45,4 +47,11 @@ public class BookService {
         return bookRepository.save(book);
     }
 
+    public Book updateBook(Long id, BookUpdateStockDTO bookUpdateStockDTO) {
+        Book book = bookRepository.findById(id).orElseThrow(
+                () -> new ResourceNotFoundException("Không tìm thấy sách có id = " + id)
+        );
+        book.setStock(bookUpdateStockDTO.getStock());
+        return bookRepository.save(book);
+    }
 }
