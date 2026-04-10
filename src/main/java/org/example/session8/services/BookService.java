@@ -54,4 +54,9 @@ public class BookService {
         book.setStock(bookUpdateStockDTO.getStock());
         return bookRepository.save(book);
     }
+
+    public Book getBookById(Long id) {
+        return bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Cuốn sách có ID " + id + " không tồn tại trong hệ thống!"));
+    }
 }
