@@ -13,11 +13,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import org.example.session8.services.BorrowService;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/borrows")
 public class BorrowController {
     private final BorrowRepository borrowRepository;
+    private final BorrowService borrowService;
 
     @PostMapping
     public ResponseEntity<?> createBorrow(@Valid @RequestBody BorrowCreateDTO dto) {
@@ -28,4 +33,9 @@ public class BorrowController {
         return ResponseEntity.status(HttpStatus.CREATED).body(borrowRepository.save(borrow));
     }
 
+    @PatchMapping("/{id}/return")
+    public ResponseEntity<?> returnBook(@PathVariable Long id) {
+        Borrow borrow = borrowService.returnBook(id);
+        return ResponseEntity.ok(borrow);
+    }
 }
