@@ -1,6 +1,5 @@
 package org.example.session8.controllers;
 
-import org.example.session8.dto.respone.ApiResponse;
 import org.example.session8.dto.respone.ErrorResponse;
 import org.example.session8.exception.BookAlreadyReturnedException;
 import org.example.session8.exception.ResourceNotFoundException;
@@ -24,6 +23,18 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<java.util.Map<String, String>> handleIllegalArgumentException(IllegalArgumentException ex) {
+        java.util.Map<String, String> errors = new java.util.HashMap<>();
+        if ("Email đã tồn tại.".equals(ex.getMessage())) {
+            errors.put("email", ex.getMessage());
+        } else {
+            errors.put("avatarFile", ex.getMessage());
+        }
+        return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+    }
+
 
     @ExceptionHandler(BookAlreadyReturnedException.class)
     public ResponseEntity<ErrorResponse> handleBookAlreadyReturned(BookAlreadyReturnedException ex) {
